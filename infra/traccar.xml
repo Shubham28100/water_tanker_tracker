@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE properties SYSTEM 'http://java.sun.com/dtd/properties.dtd'>
+<properties>
+  <!--
+    Traccar 6.18 does not expand ${ENV_VAR} syntax inside traccar.xml.
+    In infra/docker-compose.yml, CONFIG_USE_ENVIRONMENT_VARIABLES=true overrides
+    these database.* entries using values from the root .env file:
+      DATABASE_DRIVER=org.postgresql.Driver
+      DATABASE_URL=jdbc:postgresql://db:5432/${POSTGRES_DB}
+      DATABASE_USER=${POSTGRES_USER}
+      DATABASE_PASSWORD=${POSTGRES_PASSWORD}
+    Start the stack from the repository root passing the root .env file
+    to Compose (using the Compose env_file CLI flag pointing to .env).
+  -->
+  <entry key='database.driver'>org.postgresql.Driver</entry>
+  <entry key='database.url'>jdbc:postgresql://db:5432/water_tanker_tracker</entry>
+  <entry key='database.user'>tanker_app</entry>
+  <entry key='database.password'>CHANGE_ME_POSTGRES_PASSWORD</entry>
+
+  <!--
+    Traccar's built-in Liquibase schema migrations remain enabled by default
+    (database.changelog is left at the default ./schema/changelog-master.xml).
+    database.ignoreUnknown defaults to true in Traccar 6.18 so unregistered
+    trackers are ignored unless explicitly registered.
+  -->
+</properties>

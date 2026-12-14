@@ -1,0 +1,51 @@
+services:
+  db:
+    image: timescale/timescaledb-ha:pg16
+    container_name: wtt_db
+    restart: unless-stopped
+    env_file:
+      - ../.env
+    environment:
+      PGDATA: /home/postgres/pgdata/data
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./pgdata:/home/postgres/pgdata/data
+      - ./init-db.sql:/docker-entrypoint-initdb.d/01-init-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-postgres} -d $${POSTGRES_DB:-postgres}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    networks:
+      - wtt_net
+
+  traccar:
+    image: traccar/traccar:6.18-alpine
+    container_name: wtt_traccar
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      CONFIG_USE_ENVIRONMENT_VARIABLES: "true"
+      DATABASE_DRIVER: "org.postgresql.Driver"
+      DATABASE_URL: "jdbc:postgresql://db:5432/${POSTGRES_DB:-water_tanker_tracker}"
+      DATABASE_USER: "${POSTGRES_USER:-tanker_app}"
+      DATABASE_PASSWORD: "${POSTGRES_PASSWORD:?Run with --env-file .env to provide POSTGRES_PASSWORD}"
+    ports:
+      - "8082:8082"   # Traccar Web UI & REST API
+      - "5055:5055"   # OsmAnd HTTP protocol
+      - "5001:5001"   # GPS103 hardware protocol
+      - "5023:5023"   # GT06 hardware protocol
+      - "5027:5027"   # Teltonika hardware protocol
+    volumes:
+      - ./traccar.xml:/opt/traccar/conf/traccar.xml:ro
+      - ./traccar/logs:/opt/traccar/logs
+    networks:
+      - wtt_net
+
+networks:
+  wtt_net:
+    driver: bridge
