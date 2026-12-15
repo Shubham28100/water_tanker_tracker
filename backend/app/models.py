@@ -268,3 +268,22 @@ class DailyVehicleStat(Base):
     )
 
     vehicle: Mapped[Vehicle] = relationship()
+
+
+class DevicePushToken(Base):
+    """Registered Expo push notification tokens for mobile operator alerts."""
+
+    __tablename__ = "device_push_tokens"
+    __table_args__ = {"schema": FLEET_SCHEMA}
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    user_id: Mapped[str] = mapped_column(String(128), nullable=False, index=True)
+    expo_push_token: Mapped[str] = mapped_column(String(255), unique=True, nullable=False)
+    platform: Mapped[str] = mapped_column(String(32), nullable=False)
+    active: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=text("true"))
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now()
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now(), onupdate=func.now()
+    )

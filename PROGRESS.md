@@ -9,9 +9,9 @@ Tracking Phases 3 through 6 sequentially on `dev` feature branches per `PROJECT_
 - [x] **Task 3.4** — Automated Pytest Suite (`tests/test_trip_engine.py`) + merge to `dev` — 10/10 pytest passed in 2.20s (7 trip-engine tests + 3 importer tests)
 
 ## Phase 4 — Mobile-Ready FastAPI Backend & Automated Reports (`feat/phase-4-api-reports`)
-- [ ] **Task 4.1** — Fleet, Auth, Override & Push API (`backend/app/api/`, `tests/test_api.py`)
-- [ ] **Task 4.2** — Rollup SQL Queries & Reporting Service (`backend/app/services/reporting.py`, `tests/test_reporting.py`)
-- [ ] **Task 4.3** — Excel/PDF Exporters & IST APScheduler (`backend/app/services/exporters.py`, `backend/app/scheduler.py`) + merge to `dev`
+- [x] **Task 4.1** — Fleet, Auth, Override & Push API (`backend/app/api/`, `tests/test_api.py`) — 13/13 pytest passed (JWT login/refresh, push tokens, vehicles CRUD/bulk-upload, geofences, route assignments, overrides, live GeoJSON)
+- [x] **Task 4.2** — Rollup SQL Queries & Reporting Service (`backend/app/services/reporting.py`, `tests/test_reporting.py`) — 14/14 pytest passed; verified Daily/Weekly/Monthly reconciliation across mid-period route changes
+- [x] **Task 4.3** — Excel/PDF Exporters & IST APScheduler (`backend/app/services/exporters.py`, `backend/app/scheduler.py`) + merge to `dev` — 16/16 pytest passed across 3 consecutive runs; verified `.xlsx`, landscape `.pdf`, archival, and Expo push alerts
 
 ## Phase 5 — Android & iOS Mobile App (`feat/phase-5-mobile-app`)
 - [ ] **Task 5.0** — Update `PROJECT_RULES.md` & Scaffold Expo App (`mobile/`)

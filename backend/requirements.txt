@@ -8,3 +8,8 @@ pydantic-settings
 pandas
 openpyxl
 pytest
+PyJWT
+python-multipart
+reportlab
+apscheduler
+httpx
