@@ -10,7 +10,7 @@ Tracking Phases 3 through 6 sequentially on `dev` feature branches per `PROJECT_
 
 ## Phase 4 — Mobile-Ready FastAPI Backend & Automated Reports (`feat/phase-4-api-reports`)
 - [x] **Task 4.1** — Fleet, Auth, Override & Push API (`backend/app/api/`, `tests/test_api.py`) — 13/13 pytest passed (JWT login/refresh, push tokens, vehicles CRUD/bulk-upload, geofences, route assignments, overrides, live GeoJSON)
-- [ ] **Task 4.2** — Rollup SQL Queries & Reporting Service (`backend/app/services/reporting.py`, `tests/test_reporting.py`)
+- [x] **Task 4.2** — Rollup SQL Queries & Reporting Service (`backend/app/services/reporting.py`, `tests/test_reporting.py`) — 14/14 pytest passed; verified Daily/Weekly/Monthly reconciliation across mid-period route changes
 - [ ] **Task 4.3** — Excel/PDF Exporters & IST APScheduler (`backend/app/services/exporters.py`, `backend/app/scheduler.py`) + merge to `dev`
 
 ## Phase 5 — Android & iOS Mobile App (`feat/phase-5-mobile-app`)

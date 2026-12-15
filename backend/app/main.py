@@ -5,7 +5,7 @@ from __future__ import annotations
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from .api import auth, geofences, live, notifications, overrides, routes, vehicles
+from .api import auth, geofences, live, notifications, overrides, reports, routes, vehicles
 from .config import get_settings
 
 
@@ -38,6 +38,7 @@ def create_app() -> FastAPI:
     app.include_router(routes.router)
     app.include_router(overrides.router)
     app.include_router(live.router)
+    app.include_router(reports.router)
 
     return app
 
