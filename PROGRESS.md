@@ -21,9 +21,9 @@ Tracking Phases 3 through 6 sequentially on `dev` feature branches per `PROJECT_
 - [x] **Task 5.4** — Mobile Verification & Smoke Tests + merge to `dev` — `npx tsc --noEmit` (0 errors), `npx expo-doctor` (20/20 passed), Jest (`6/6 passed` in 7.76s), `mobile/README.md`
 
 ## Phase 6 — Production Deployment & 500-Tanker Rollout Toolkit (`feat/phase-6-deploy`)
-- [ ] **Task 6.1** — VPS HTTPS Stack & Mobile Release Guide
-- [ ] **Task 6.2** — Automated Backups & 5-Tanker Pilot Reconciler
-- [ ] **Task 6.3** — 500-Fleet Load Benchmark, Archival SQL & Onboarding SOP + merge to `dev`
+- [x] **Task 6.1** — VPS HTTPS Stack & Mobile Release Guide — `backend/Dockerfile`, `infra/prod/docker-compose.prod.yml` (validated with `docker compose config`), `Caddyfile`, `DEPLOY_VPS.md`, `mobile/RELEASE.md`
+- [x] **Task 6.2** — Automated Backups & 5-Tanker Pilot Reconciler — `scripts/backup_db.sh` (`pg_dump -Fc`, 14d retention, `rclone`), `scripts/reconcile_pilot.py`, `tests/test_pilot_reconciler.py` (17/17 pytest passed)
+- [x] **Task 6.3** — 500-Fleet Load Benchmark, Archival SQL & Onboarding SOP + merge to `dev` — `scripts/benchmark_500_fleet.py` (505-veh worker `3.519s`, Monthly SQL `0.137s`, 500-row XLSX `0.186s`), `infra/prod/archive_old_positions.sql`, `docs/ONBOARDING_CHECKLIST.md`
 
 ---
 
