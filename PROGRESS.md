@@ -14,7 +14,7 @@ Tracking Phases 3 through 6 sequentially on `dev` feature branches per `PROJECT_
 - [x] **Task 4.3** — Excel/PDF Exporters & IST APScheduler (`backend/app/services/exporters.py`, `backend/app/scheduler.py`) + merge to `dev` — 16/16 pytest passed across 3 consecutive runs; verified `.xlsx`, landscape `.pdf`, archival, and Expo push alerts
 
 ## Phase 5 — Android & iOS Mobile App (`feat/phase-5-mobile-app`)
-- [ ] **Task 5.0** — Update `PROJECT_RULES.md` & Scaffold Expo App (`mobile/`)
+- [x] **Task 5.0** — Update `PROJECT_RULES.md` & Scaffold Expo App (`mobile/`) — Expo SDK 58 + MapLibre v11 + Expo Router + `eas.json` configured (`mobile/.env` git-ignored)
 - [ ] **Task 5.1** — Auth, API Client, Push Setup & Navigation
 - [ ] **Task 5.2** — Clustered Live Map & Mobile Geofence Creator
 - [ ] **Task 5.3** — Reports, Native Sharing, Overrides & Fleet Reassignment
