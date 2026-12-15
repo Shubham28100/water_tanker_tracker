@@ -43,6 +43,17 @@ class Settings(BaseSettings):
     lookback_window_hours: int = Field(default=6, alias="LOOKBACK_WINDOW_HOURS")
     bounce_tolerance_seconds: int = Field(default=120, alias="BOUNCE_TOLERANCE_SECONDS")
 
+    # API Auth & CORS Settings
+    jwt_secret_key: str = Field(
+        default="local_dev_jwt_secret_key_32bytes_min", alias="JWT_SECRET_KEY"
+    )
+    jwt_algorithm: str = Field(default="HS256", alias="JWT_ALGORITHM")
+    jwt_access_expire_minutes: int = Field(default=15, alias="JWT_ACCESS_EXPIRE_MINUTES")
+    jwt_refresh_expire_days: int = Field(default=30, alias="JWT_REFRESH_EXPIRE_DAYS")
+    admin_username: str = Field(default="admin", alias="ADMIN_USERNAME")
+    admin_password: str = Field(default="local_dev_admin", alias="ADMIN_PASSWORD")
+    cors_origins: str = Field(default="*", alias="CORS_ORIGINS")
+
     @property
     def sync_database_url(self) -> str:
         """Return a SQLAlchemy psycopg (v3) sync connection URL."""
