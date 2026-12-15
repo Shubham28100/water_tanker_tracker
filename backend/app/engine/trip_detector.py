@@ -451,6 +451,7 @@ def _upsert_completed_trips(session: Session, trips: list[DetectedTrip]) -> int:
             )
         )
         inserted += 1
+    session.flush()
     return inserted
 
 
@@ -534,6 +535,7 @@ def process_vehicle_trips(
     state.start_exit_time = result.final_state.start_exit_time
     state.current_end_geofence_id = result.final_state.current_end_geofence_id
     state.end_enter_time = result.final_state.end_enter_time
+    session.flush()
 
     return new_trips, result
 
