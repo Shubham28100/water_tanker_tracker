@@ -22,7 +22,7 @@ Tracking Phases 3 through 6 sequentially on `dev` feature branches per `PROJECT_
 
 ## Phase 6 — Production Deployment & 500-Tanker Rollout Toolkit (`feat/phase-6-deploy`)
 - [x] **Task 6.1** — VPS HTTPS Stack & Mobile Release Guide — `backend/Dockerfile`, `infra/prod/docker-compose.prod.yml` (validated with `docker compose config`), `Caddyfile`, `DEPLOY_VPS.md`, `mobile/RELEASE.md`
-- [ ] **Task 6.2** — Automated Backups & 5-Tanker Pilot Reconciler
+- [x] **Task 6.2** — Automated Backups & 5-Tanker Pilot Reconciler — `scripts/backup_db.sh` (`pg_dump -Fc`, 14d retention, `rclone`), `scripts/reconcile_pilot.py`, `tests/test_pilot_reconciler.py` (17/17 pytest passed)
 - [ ] **Task 6.3** — 500-Fleet Load Benchmark, Archival SQL & Onboarding SOP + merge to `dev`
 
 ---
