@@ -1,14 +1,16 @@
-"""Reporting API endpoints (/api/reports/summary)."""
+"""Reporting API endpoints (/api/reports/summary, /export/xlsx, /export/pdf)."""
 
 from __future__ import annotations
 
 from datetime import date
 
 from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi.responses import Response
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
 from ..database import get_db
+from ..services.exporters import export_summary_to_pdf, export_summary_to_xlsx
 from ..services.reporting import PeriodType, get_fleet_report_summary
 from .deps import get_current_user
 
@@ -87,4 +89,68 @@ def get_report_summary(
         total_distance_km=summary.total_distance_km,
         total_manual_overrides=summary.total_manual_overrides,
         overall_completion_pct=summary.overall_completion_pct,
+    )
+
+
+@router.get("/export/xlsx")
+def export_report_xlsx(
+    period_type: PeriodType = Query(default=PeriodType.DAILY),
+    start_date: date | None = Query(default=None),
+    end_date: date | None = Query(default=None),
+    vehicle_number: str | None = Query(default=None),
+    only_underperforming: bool = Query(default=False),
+    db: Session = Depends(get_db),
+    _: str = Depends(get_current_user),
+) -> Response:
+    """Export fleet performance report as a formatted Excel (.xlsx) workbook."""
+    try:
+        summary = get_fleet_report_summary(
+            db,
+            period_type=period_type,
+            start_date=start_date,
+            end_date=end_date,
+            vehicle_number=vehicle_number,
+            only_underperforming=only_underperforming,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+    payload = export_summary_to_xlsx(summary)
+    filename = f"tanker_report_{summary.period_type.value}_{summary.start_date}_{summary.end_date}.xlsx"
+    return Response(
+        content=payload,
+        media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+    )
+
+
+@router.get("/export/pdf")
+def export_report_pdf(
+    period_type: PeriodType = Query(default=PeriodType.DAILY),
+    start_date: date | None = Query(default=None),
+    end_date: date | None = Query(default=None),
+    vehicle_number: str | None = Query(default=None),
+    only_underperforming: bool = Query(default=False),
+    db: Session = Depends(get_db),
+    _: str = Depends(get_current_user),
+) -> Response:
+    """Export fleet performance report as a landscape A4 PDF."""
+    try:
+        summary = get_fleet_report_summary(
+            db,
+            period_type=period_type,
+            start_date=start_date,
+            end_date=end_date,
+            vehicle_number=vehicle_number,
+            only_underperforming=only_underperforming,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+    payload = export_summary_to_pdf(summary)
+    filename = f"tanker_report_{summary.period_type.value}_{summary.start_date}_{summary.end_date}.pdf"
+    return Response(
+        content=payload,
+        media_type="application/pdf",
+        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
     )
