@@ -37,6 +37,12 @@ class Settings(BaseSettings):
     fleet_timezone: str = Field(default="Asia/Kolkata", alias="FLEET_TIMEZONE")
     reports_output_dir: str = Field(default="./data/reports", alias="REPORTS_OUTPUT_DIR")
 
+    # Trip Detection Engine Settings
+    min_start_dwell_minutes: int = Field(default=10, alias="MIN_START_DWELL_MINUTES")
+    min_end_dwell_minutes: int = Field(default=10, alias="MIN_END_DWELL_MINUTES")
+    lookback_window_hours: int = Field(default=6, alias="LOOKBACK_WINDOW_HOURS")
+    bounce_tolerance_seconds: int = Field(default=120, alias="BOUNCE_TOLERANCE_SECONDS")
+
     @property
     def sync_database_url(self) -> str:
         """Return a SQLAlchemy psycopg (v3) sync connection URL."""

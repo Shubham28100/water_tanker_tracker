@@ -21,13 +21,14 @@ from sqlalchemy import (
     Numeric,
     String,
     Text,
+    UniqueConstraint,
     func,
     text,
 )
 from sqlalchemy.dialects.postgresql import ExcludeConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from backend.app.database import FLEET_SCHEMA, Base
+from .database import FLEET_SCHEMA, Base
 
 
 class ZoneType(str, enum.Enum):
@@ -49,6 +50,7 @@ class TripStateStatus(str, enum.Enum):
 
     IDLE = "IDLE"
     AT_START = "AT_START"
+    LOADED = "LOADED"
     IN_TRANSIT = "IN_TRANSIT"
     AT_END = "AT_END"
 
@@ -236,3 +238,33 @@ class VehicleTripState(Base):
     )
 
     vehicle: Mapped[Vehicle] = relationship(back_populates="trip_state")
+
+
+class DailyVehicleStat(Base):
+    """Per-vehicle daily telemetry summary (mileage, point count, offline gaps) in IST."""
+
+    __tablename__ = "daily_vehicle_stats"
+    __table_args__ = (
+        UniqueConstraint("vehicle_id", "stat_date", name="uq_daily_vehicle_stats_vehicle_date"),
+        {"schema": FLEET_SCHEMA},
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    vehicle_id: Mapped[int] = mapped_column(
+        ForeignKey(f"{FLEET_SCHEMA}.vehicles.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    stat_date: Mapped[date] = mapped_column(Date, nullable=False, index=True)
+    distance_km: Mapped[Decimal] = mapped_column(
+        Numeric(10, 2), nullable=False, server_default=text("0")
+    )
+    gps_points_count: Mapped[int] = mapped_column(
+        Integer, nullable=False, server_default=text("0")
+    )
+    offline_gaps_count: Mapped[int] = mapped_column(
+        Integer, nullable=False, server_default=text("0")
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now(), onupdate=func.now()
+    )
+
+    vehicle: Mapped[Vehicle] = relationship()
