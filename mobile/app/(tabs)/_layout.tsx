@@ -1,66 +1,75 @@
+import { Tabs } from 'expo-router';
 import { SymbolView } from 'expo-symbols';
-import { Link, Tabs } from 'expo-router';
-import { Platform, Pressable } from 'react-native';
+import React from 'react';
+import { Pressable, Text } from 'react-native';
 
-import Colors from '@/constants/Colors';
-import { useColorScheme } from '@/components/useColorScheme';
-import { useClientOnlyValue } from '@/components/useClientOnlyValue';
+import { useAuth } from '@/src/auth/AuthContext';
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
+  const { signOut } = useAuth();
 
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme].tint,
-        // Disable the static render of the header on web
-        // to prevent a hydration error in React Navigation v6.
-        headerShown: useClientOnlyValue(false, true),
+        tabBarActiveTintColor: '#0F4C81',
+        tabBarInactiveTintColor: '#64748B',
+        headerStyle: { backgroundColor: '#0F4C81' },
+        headerTintColor: '#FFFFFF',
+        headerTitleStyle: { fontWeight: '700' },
+        headerRight: () => (
+          <Pressable onPress={() => void signOut()} style={{ marginRight: 14 }}>
+            <Text style={{ color: '#E2E8F0', fontSize: 13, fontWeight: '600' }}>Sign Out</Text>
+          </Pressable>
+        ),
       }}>
       <Tabs.Screen
-        name="index"
+        name="map"
         options={{
-          title: 'Tab One',
+          title: 'Live Map',
           tabBarIcon: ({ color }) => (
             <SymbolView
-              name={{
-                ios: 'chevron.left.forwardslash.chevron.right',
-                android: 'code',
-                web: 'code',
-              }}
+              name={{ ios: 'map.fill', android: 'map', web: 'map' }}
               tintColor={color}
-              size={28}
+              size={22}
             />
-          ),
-          headerRight: () => (
-            <Link href="/modal" asChild>
-              <Pressable style={{ marginRight: 15 }}>
-                {({ pressed }) => (
-                  <SymbolView
-                    name={{ ios: 'info.circle', android: 'info', web: 'info' }}
-                    size={25}
-                    tintColor={Colors[colorScheme].text}
-                    style={{ opacity: pressed ? 0.5 : 1 }}
-                  />
-                )}
-              </Pressable>
-            </Link>
           ),
         }}
       />
       <Tabs.Screen
-        name="two"
+        name="reports"
         options={{
-          title: 'Tab Two',
+          title: 'Reports',
           tabBarIcon: ({ color }) => (
             <SymbolView
-              name={{
-                ios: 'chevron.left.forwardslash.chevron.right',
-                android: 'code',
-                web: 'code',
-              }}
+              name={{ ios: 'chart.bar.doc.horizontal.fill', android: 'assessment', web: 'assessment' }}
               tintColor={color}
-              size={28}
+              size={22}
+            />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="fleet"
+        options={{
+          title: 'Fleet',
+          tabBarIcon: ({ color }) => (
+            <SymbolView
+              name={{ ios: 'truck.box.fill', android: 'local_shipping', web: 'local_shipping' }}
+              tintColor={color}
+              size={22}
+            />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="geofences"
+        options={{
+          title: 'Geofences',
+          tabBarIcon: ({ color }) => (
+            <SymbolView
+              name={{ ios: 'mappin.and.ellipse', android: 'place', web: 'place' }}
+              tintColor={color}
+              size={22}
             />
           ),
         }}
