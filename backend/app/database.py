@@ -7,7 +7,7 @@ from collections.abc import Generator
 from sqlalchemy import MetaData, create_engine
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 
-from backend.app.config import get_settings
+from .config import get_settings
 
 FLEET_SCHEMA = "fleet"
 

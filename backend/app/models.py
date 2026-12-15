@@ -27,7 +27,7 @@ from sqlalchemy import (
 from sqlalchemy.dialects.postgresql import ExcludeConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from backend.app.database import FLEET_SCHEMA, Base
+from .database import FLEET_SCHEMA, Base
 
 
 class ZoneType(str, enum.Enum):
@@ -49,6 +49,7 @@ class TripStateStatus(str, enum.Enum):
 
     IDLE = "IDLE"
     AT_START = "AT_START"
+    LOADED = "LOADED"
     IN_TRANSIT = "IN_TRANSIT"
     AT_END = "AT_END"
 
