@@ -18,7 +18,7 @@ Tracking Phases 3 through 6 sequentially on `dev` feature branches per `PROJECT_
 - [x] **Task 5.1** — Auth, API Client, Push Setup & Navigation — `mobile/src/api/client.ts`, `AuthContext`, Login screen, Expo Push token registration, 4-tab layout (`npx tsc --noEmit` passed)
 - [x] **Task 5.2** — Clustered Live Map & Mobile Geofence Creator — MapLibre v11 + OpenFreeMap clustered `GeoJSONSource`, search fly-to, bottom sheet, and GPS/tap geofence creator (`npx tsc --noEmit` passed)
 - [x] **Task 5.3** — Reports, Native Sharing, Overrides & Fleet Reassignment — FlashList reports, `.xlsx`/`.pdf` native sharing via `expo/fetch` + `expo-file-system` + `expo-sharing`, Override modal + Audit drawer, Fleet route reassignment (`npx tsc --noEmit` passed)
-- [ ] **Task 5.4** — Mobile Verification & Smoke Tests + merge to `dev`
+- [x] **Task 5.4** — Mobile Verification & Smoke Tests + merge to `dev` — `npx tsc --noEmit` (0 errors), `npx expo-doctor` (20/20 passed), Jest (`6/6 passed` in 7.76s), `mobile/README.md`
 
 ## Phase 6 — Production Deployment & 500-Tanker Rollout Toolkit (`feat/phase-6-deploy`)
 - [ ] **Task 6.1** — VPS HTTPS Stack & Mobile Release Guide
@@ -29,4 +29,4 @@ Tracking Phases 3 through 6 sequentially on `dev` feature branches per `PROJECT_
 
 ## Engineering Decisions & Notes
 - **2026-12-15:** Merged `feat/phase-2-schema` (`71fc45e`) into `dev` via `--no-ff` before branching `feat/phase-3-trip-engine` so Phase 3 builds on the `fleet` schema and seed scripts.
-- **2026-12-15 (Phase 5 Blocker):** Paused at Task 5.0 on `feat/phase-5-mobile-app`: system Node.js is `v18.0.0` (`npm 8.7.0`), while `expo@58.1.3` / `create-expo-app@5.0.0` require Node `^22.13.0 || ^24.3.0 || ^26.0.0 || >=27.0.0` (`ReferenceError: File is not defined`). Awaiting Node 22+ LTS installation before scaffolding `mobile/`.
+- **2026-12-15 (Phase 5 Resumed):** Used user-installed Node `v20.20.0` (`C:\Users\hp\Downloads\node.exe`) on `PATH` to scaffold Expo SDK 58 (`mobile/`), install MapLibre v11 + Expo Dev Client packages, pass `expo-doctor` (20/20), `tsc --noEmit` (0 errors), and Jest (6/6).
