@@ -13,9 +13,10 @@ This repository hosts a 500-vehicle water tanker GPS tracking and reporting plat
 - **Application Logic & Reporting (`backend/`, Python / FastAPI):**
   - Implement all REST APIs, webhook consumers, trip-detection logic, geofence evaluation, and `.xlsx`/`.pdf` report generation in **Python / FastAPI**.
   - Keep business logic modular and decoupled from transport/route handlers so it can be unit-tested directly.
-- **Mapping & Dashboard (`frontend/`, OpenStreetMap + Leaflet):**
-  - Use **Leaflet** with **OpenStreetMap** tiles for all live fleet maps, route playback, and geofence visualization.
-  - **No Google Maps API** (or proprietary paid map SDKs/keys) may be introduced.
+- **Mobile App & Mapping (`mobile/`, React Native + Expo SDK 58 + MapLibre):**
+  - Build the operator Android & iOS app in `mobile/` using **React Native + Expo SDK 58** (TypeScript, Expo Router), **Expo Dev Client**, and **EAS Build**.
+  - Use **MapLibre React Native v11** (`@maplibre/maplibre-react-native`) with **OpenFreeMap** vector tiles (`https://tiles.openfreemap.org/styles/liberty`) for all live fleet maps, clustering, and geofence creation.
+  - **No Google Maps API** (or proprietary paid map SDKs/keys) may be introduced anywhere in the stack.
 
 ## 2. Testing & Quality Requirements
 
@@ -30,6 +31,7 @@ This repository hosts a 500-vehicle water tanker GPS tracking and reporting plat
 - Keep directory responsibilities separated:
   - `infra/` — Docker Compose definitions and Traccar configuration
   - `backend/` — FastAPI application, Alembic migrations, trip engine, report generator
-  - `frontend/` — Leaflet + OpenStreetMap dashboard
+  - `frontend/` — Optional web dashboard assets
+  - `mobile/` — React Native + Expo SDK 58 mobile app (TypeScript, Expo Router, MapLibre v11 + OpenFreeMap)
   - `scripts/` — GPS simulator and CSV bulk vehicle importer
   - `tests/` — `pytest` test suite

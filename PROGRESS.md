@@ -14,11 +14,11 @@ Tracking Phases 3 through 6 sequentially on `dev` feature branches per `PROJECT_
 - [x] **Task 4.3** — Excel/PDF Exporters & IST APScheduler (`backend/app/services/exporters.py`, `backend/app/scheduler.py`) + merge to `dev` — 16/16 pytest passed across 3 consecutive runs; verified `.xlsx`, landscape `.pdf`, archival, and Expo push alerts
 
 ## Phase 5 — Android & iOS Mobile App (`feat/phase-5-mobile-app`)
-- [ ] **Task 5.0** — Update `PROJECT_RULES.md` & Scaffold Expo App (`mobile/`)
-- [ ] **Task 5.1** — Auth, API Client, Push Setup & Navigation
-- [ ] **Task 5.2** — Clustered Live Map & Mobile Geofence Creator
-- [ ] **Task 5.3** — Reports, Native Sharing, Overrides & Fleet Reassignment
-- [ ] **Task 5.4** — Mobile Verification & Smoke Tests + merge to `dev`
+- [x] **Task 5.0** — Update `PROJECT_RULES.md` & Scaffold Expo App (`mobile/`) — Expo SDK 58 + MapLibre v11 + Expo Router + `eas.json` configured (`mobile/.env` git-ignored)
+- [x] **Task 5.1** — Auth, API Client, Push Setup & Navigation — `mobile/src/api/client.ts`, `AuthContext`, Login screen, Expo Push token registration, 4-tab layout (`npx tsc --noEmit` passed)
+- [x] **Task 5.2** — Clustered Live Map & Mobile Geofence Creator — MapLibre v11 + OpenFreeMap clustered `GeoJSONSource`, search fly-to, bottom sheet, and GPS/tap geofence creator (`npx tsc --noEmit` passed)
+- [x] **Task 5.3** — Reports, Native Sharing, Overrides & Fleet Reassignment — FlashList reports, `.xlsx`/`.pdf` native sharing via `expo/fetch` + `expo-file-system` + `expo-sharing`, Override modal + Audit drawer, Fleet route reassignment (`npx tsc --noEmit` passed)
+- [x] **Task 5.4** — Mobile Verification & Smoke Tests + merge to `dev` — `npx tsc --noEmit` (0 errors), `npx expo-doctor` (20/20 passed), Jest (`6/6 passed` in 7.76s), `mobile/README.md`
 
 ## Phase 6 — Production Deployment & 500-Tanker Rollout Toolkit (`feat/phase-6-deploy`)
 - [ ] **Task 6.1** — VPS HTTPS Stack & Mobile Release Guide
@@ -29,3 +29,4 @@ Tracking Phases 3 through 6 sequentially on `dev` feature branches per `PROJECT_
 
 ## Engineering Decisions & Notes
 - **2026-12-15:** Merged `feat/phase-2-schema` (`71fc45e`) into `dev` via `--no-ff` before branching `feat/phase-3-trip-engine` so Phase 3 builds on the `fleet` schema and seed scripts.
+- **2026-12-15 (Phase 5 Resumed):** Used user-installed Node `v20.20.0` (`C:\Users\hp\Downloads\node.exe`) on `PATH` to scaffold Expo SDK 58 (`mobile/`), install MapLibre v11 + Expo Dev Client packages, pass `expo-doctor` (20/20), `tsc --noEmit` (0 errors), and Jest (6/6).
