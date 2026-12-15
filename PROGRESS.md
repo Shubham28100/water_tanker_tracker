@@ -29,3 +29,4 @@ Tracking Phases 3 through 6 sequentially on `dev` feature branches per `PROJECT_
 
 ## Engineering Decisions & Notes
 - **2026-12-15:** Merged `feat/phase-2-schema` (`71fc45e`) into `dev` via `--no-ff` before branching `feat/phase-3-trip-engine` so Phase 3 builds on the `fleet` schema and seed scripts.
+- **2026-12-15 (Phase 5 Blocker):** Paused at Task 5.0 on `feat/phase-5-mobile-app`: system Node.js is `v18.0.0` (`npm 8.7.0`), while `expo@58.1.3` / `create-expo-app@5.0.0` require Node `^22.13.0 || ^24.3.0 || ^26.0.0 || >=27.0.0` (`ReferenceError: File is not defined`). Awaiting Node 22+ LTS installation before scaffolding `mobile/`.
