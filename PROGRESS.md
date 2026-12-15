@@ -5,7 +5,7 @@ Tracking Phases 3 through 6 sequentially on `dev` feature branches per `PROJECT_
 ## Phase 3 — Trip Detection & Mileage Engine (`feat/phase-3-trip-engine`)
 - [x] **Task 3.1** — Synthetic GPS Replay (`scripts/simulate_trips.py`) — verified 10,689 rows inserted into `public.tc_positions` across 5 tankers (3 days starting 2026-12-12 IST)
 - [x] **Task 3.2** — Geofence State Machine (`backend/app/engine/trip_detector.py`, `run_worker`) — verified 19 trips (Tanker 1=3/d, Tanker 2=0, Tanker 3=1/d, Tanker 4=2/d, Tanker 5=1 midnight) and `new_trips=0` on idempotent re-runs
-- [ ] **Task 3.3** — Drift-Filtered Distance & `fleet.daily_vehicle_stats` (`backend/app/engine/distance.py`)
+- [x] **Task 3.3** — Drift-Filtered Distance & `fleet.daily_vehicle_stats` (`backend/app/engine/distance.py`) — verified Tanker 2 = `0.00 km`, Tanker 5 spikes ignored (`0.00 km` on 2026-12-12), and `daily_vehicle_stats` populated idempotently
 - [ ] **Task 3.4** — Automated Pytest Suite (`tests/test_trip_engine.py`) + merge to `dev`
 
 ## Phase 4 — Mobile-Ready FastAPI Backend & Automated Reports (`feat/phase-4-api-reports`)

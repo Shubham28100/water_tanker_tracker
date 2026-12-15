@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import json
-import math
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal
@@ -22,10 +21,9 @@ from ..models import (
     VehicleTripState,
     ZoneType,
 )
+from .distance import compute_drift_filtered_distance_km, recompute_daily_stats_for_dates
 
 IST = ZoneInfo("Asia/Kolkata")
-KNOTS_TO_KMH = 1.852
-EARTH_RADIUS_M = 6_371_000.0
 
 
 @dataclass(slots=True)
@@ -102,34 +100,6 @@ def parse_ignition(raw_attributes: str | None) -> bool | None:
     return None
 
 
-def _haversine_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
-    phi1, phi2 = math.radians(lat1), math.radians(lat2)
-    d_phi = math.radians(lat2 - lat1)
-    d_lam = math.radians(lon2 - lon1)
-    a = math.sin(d_phi / 2) ** 2 + math.cos(phi1) * math.cos(phi2) * math.sin(d_lam / 2) ** 2
-    return 2 * EARTH_RADIUS_M * math.atan2(math.sqrt(a), math.sqrt(1 - a)) / 1000.0
-
-
-def _compute_basic_leg_distance_km(points: list[ClassifiedPoint]) -> Decimal:
-    """Fallback geodesic distance (overridden by drift-filtered distance in Task 3.3)."""
-    if len(points) < 2:
-        return Decimal("0.00")
-    total_km = 0.0
-    for idx in range(1, len(points)):
-        p1, p2 = points[idx - 1], points[idx]
-        dt_h = (p2.devicetime - p1.devicetime).total_seconds() / 3600.0
-        if dt_h <= 0:
-            continue
-        seg_km = _haversine_km(p1.latitude, p1.longitude, p2.latitude, p2.longitude)
-        implied_kmh = seg_km / dt_h
-        if implied_kmh > 100.0:
-            continue
-        if p2.ignition is False or (p2.speed_knots * KNOTS_TO_KMH <= 3.0 and implied_kmh <= 3.0):
-            continue
-        total_km += seg_km
-    return Decimal(f"{total_km:.2f}")
-
-
 def detect_trips_for_points(
     vehicle_id: int,
     points: list[ClassifiedPoint],
@@ -147,7 +117,7 @@ def detect_trips_for_points(
     min_start_dwell = timedelta(minutes=min_start_dwell_minutes)
     min_end_dwell = timedelta(minutes=min_end_dwell_minutes)
     bounce_tol = timedelta(seconds=bounce_tolerance_seconds)
-    calc_dist = distance_fn or _compute_basic_leg_distance_km
+    calc_dist = distance_fn or compute_drift_filtered_distance_km
 
     phase = TripStateStatus.IDLE
     start_gf_id: int | None = None
@@ -540,6 +510,11 @@ def process_vehicle_trips(
         distance_fn=distance_fn,
     )
     new_trips = _upsert_completed_trips(session, result.trips)
+
+    touched_ist_dates = {pt.devicetime.astimezone(tz).date() for pt in points}
+    recompute_daily_stats_for_dates(
+        session, vehicle.id, vehicle.traccar_device_id, touched_ist_dates, tz=tz
+    )
 
     max_pos_id = max(pt.position_id for pt in points)
     max_dev_time = points[-1].devicetime
