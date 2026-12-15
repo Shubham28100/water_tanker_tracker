@@ -1,0 +1,31 @@
+# Autonomous Execution Progress (`water_tanker_tracker`)
+
+Tracking Phases 3 through 6 sequentially on `dev` feature branches per `PROJECT_RULES.md`.
+
+## Phase 3 — Trip Detection & Mileage Engine (`feat/phase-3-trip-engine`)
+- [x] **Task 3.1** — Synthetic GPS Replay (`scripts/simulate_trips.py`) — verified 10,689 rows inserted into `public.tc_positions` across 5 tankers (3 days starting 2026-12-12 IST)
+- [ ] **Task 3.2** — Geofence State Machine (`backend/app/engine/trip_detector.py`, `run_worker`)
+- [ ] **Task 3.3** — Drift-Filtered Distance & `fleet.daily_vehicle_stats` (`backend/app/engine/distance.py`)
+- [ ] **Task 3.4** — Automated Pytest Suite (`tests/test_trip_engine.py`) + merge to `dev`
+
+## Phase 4 — Mobile-Ready FastAPI Backend & Automated Reports (`feat/phase-4-api-reports`)
+- [ ] **Task 4.1** — Fleet, Auth, Override & Push API (`backend/app/api/`, `tests/test_api.py`)
+- [ ] **Task 4.2** — Rollup SQL Queries & Reporting Service (`backend/app/services/reporting.py`, `tests/test_reporting.py`)
+- [ ] **Task 4.3** — Excel/PDF Exporters & IST APScheduler (`backend/app/services/exporters.py`, `backend/app/scheduler.py`) + merge to `dev`
+
+## Phase 5 — Android & iOS Mobile App (`feat/phase-5-mobile-app`)
+- [ ] **Task 5.0** — Update `PROJECT_RULES.md` & Scaffold Expo App (`mobile/`)
+- [ ] **Task 5.1** — Auth, API Client, Push Setup & Navigation
+- [ ] **Task 5.2** — Clustered Live Map & Mobile Geofence Creator
+- [ ] **Task 5.3** — Reports, Native Sharing, Overrides & Fleet Reassignment
+- [ ] **Task 5.4** — Mobile Verification & Smoke Tests + merge to `dev`
+
+## Phase 6 — Production Deployment & 500-Tanker Rollout Toolkit (`feat/phase-6-deploy`)
+- [ ] **Task 6.1** — VPS HTTPS Stack & Mobile Release Guide
+- [ ] **Task 6.2** — Automated Backups & 5-Tanker Pilot Reconciler
+- [ ] **Task 6.3** — 500-Fleet Load Benchmark, Archival SQL & Onboarding SOP + merge to `dev`
+
+---
+
+## Engineering Decisions & Notes
+- **2026-12-15:** Merged `feat/phase-2-schema` (`71fc45e`) into `dev` via `--no-ff` before branching `feat/phase-3-trip-engine` so Phase 3 builds on the `fleet` schema and seed scripts.
