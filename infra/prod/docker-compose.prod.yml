@@ -1,0 +1,124 @@
+services:
+  db:
+    image: timescale/timescaledb-ha:pg16
+    container_name: wtt_prod_db
+    restart: unless-stopped
+    env_file:
+      - ../../.env
+    environment:
+      PGDATA: /home/postgres/pgdata/data
+    # Port 5432 is intentionally NOT exposed to the host/internet in production.
+    volumes:
+      - pgdata_prod:/home/postgres/pgdata/data
+      - ../init-db.sql:/docker-entrypoint-initdb.d/01-init-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-postgres} -d $${POSTGRES_DB:-postgres}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 25s
+    networks:
+      - wtt_prod_net
+
+  traccar:
+    image: traccar/traccar:6.18-alpine
+    container_name: wtt_prod_traccar
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      CONFIG_USE_ENVIRONMENT_VARIABLES: "true"
+      DATABASE_DRIVER: "org.postgresql.Driver"
+      DATABASE_URL: "jdbc:postgresql://db:5432/${POSTGRES_DB:-water_tanker_tracker}"
+      DATABASE_USER: "${POSTGRES_USER:?Set POSTGRES_USER via --env-file .env}"
+      DATABASE_PASSWORD: "${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD via --env-file .env}"
+    ports:
+      # Expose only tracker ingestion ports; Traccar Web UI (8082) is proxied behind Caddy HTTPS.
+      - "5055:5055"
+      - "5001:5001"
+      - "5023:5023"
+      - "5027:5027"
+    volumes:
+      - ../traccar.xml:/opt/traccar/conf/traccar.xml:ro
+      - traccar_logs_prod:/opt/traccar/logs
+    networks:
+      - wtt_prod_net
+
+  backend-api:
+    build:
+      context: ../..
+      dockerfile: backend/Dockerfile
+    container_name: wtt_prod_api
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file:
+      - ../../.env
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_PORT: "5432"
+      DATABASE_URL: ""
+      ENABLE_SCHEDULER: "false"
+      APP_ENV: production
+      REPORTS_OUTPUT_DIR: /app/data/reports
+    volumes:
+      - reports_data:/app/data/reports
+    networks:
+      - wtt_prod_net
+
+  backend-worker:
+    build:
+      context: ../..
+      dockerfile: backend/Dockerfile
+    container_name: wtt_prod_worker
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file:
+      - ../../.env
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_PORT: "5432"
+      DATABASE_URL: ""
+      APP_ENV: production
+      REPORTS_OUTPUT_DIR: /app/data/reports
+    command: ["python", "-m", "backend.app.scheduler"]
+    volumes:
+      - reports_data:/app/data/reports
+    healthcheck:
+      disable: true
+    networks:
+      - wtt_prod_net
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: wtt_prod_caddy
+    restart: unless-stopped
+    depends_on:
+      - backend-api
+      - traccar
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      APP_DOMAIN: ${APP_DOMAIN:-localhost}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - wtt_prod_net
+
+volumes:
+  pgdata_prod:
+  traccar_logs_prod:
+  reports_data:
+  caddy_data:
+  caddy_config:
+
+networks:
+  wtt_prod_net:
+    driver: bridge
