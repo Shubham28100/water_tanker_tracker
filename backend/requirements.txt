@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+sqlalchemy>=2.0
+psycopg[binary]
+alembic
+geoalchemy2
+pydantic-settings
+pandas
+openpyxl
+pytest
+PyJWT
+python-multipart
+reportlab
+apscheduler
+httpx

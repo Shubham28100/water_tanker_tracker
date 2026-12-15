@@ -22,13 +22,17 @@ dist/
 htmlcov/
 coverage.xml
 
-# Node / Frontend
+# Node / Frontend / Mobile (Expo)
 node_modules/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 .vite/
+mobile/.expo/
+mobile/android/
+mobile/ios/
+mobile/.env
 
 # Docker Persistent Volumes & Runtime Logs
 data/
