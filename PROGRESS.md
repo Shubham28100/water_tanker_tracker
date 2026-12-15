@@ -17,7 +17,7 @@ Tracking Phases 3 through 6 sequentially on `dev` feature branches per `PROJECT_
 - [x] **Task 5.0** — Update `PROJECT_RULES.md` & Scaffold Expo App (`mobile/`) — Expo SDK 58 + MapLibre v11 + Expo Router + `eas.json` configured (`mobile/.env` git-ignored)
 - [x] **Task 5.1** — Auth, API Client, Push Setup & Navigation — `mobile/src/api/client.ts`, `AuthContext`, Login screen, Expo Push token registration, 4-tab layout (`npx tsc --noEmit` passed)
 - [x] **Task 5.2** — Clustered Live Map & Mobile Geofence Creator — MapLibre v11 + OpenFreeMap clustered `GeoJSONSource`, search fly-to, bottom sheet, and GPS/tap geofence creator (`npx tsc --noEmit` passed)
-- [ ] **Task 5.3** — Reports, Native Sharing, Overrides & Fleet Reassignment
+- [x] **Task 5.3** — Reports, Native Sharing, Overrides & Fleet Reassignment — FlashList reports, `.xlsx`/`.pdf` native sharing via `expo/fetch` + `expo-file-system` + `expo-sharing`, Override modal + Audit drawer, Fleet route reassignment (`npx tsc --noEmit` passed)
 - [ ] **Task 5.4** — Mobile Verification & Smoke Tests + merge to `dev`
 
 ## Phase 6 — Production Deployment & 500-Tanker Rollout Toolkit (`feat/phase-6-deploy`)
